@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Checkout</title>
+    <link rel="stylesheet" type="text/css" href="style2.css">
+    <link rel="stylesheet" type="text/css" href="payment.css">
+</head>
+<body>
+    <!--Header Section-->
+    <header>
+        <a href="#" class="logo"><img src="img/logo6.png"></a>
+
+        <ul class="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="page.html">Pages</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Checkout Progress -->
+    <div class="checkout-progress">
+        <div class="progress-step completed">
+            <div class="step-number">1</div>
+            <span>Cart</span>
+        </div>
+        <div class="progress-line completed"></div>
+        <div class="progress-step active">
+            <div class="step-number">2</div>
+            <span>Payment</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <div class="step-number">3</div>
+            <span>Confirmation</span>
+        </div>
+    </div>
+
+    <!-- Payment Container -->
+    <div class="payment-container">
+        <div class="payment-wrapper">
+            <!-- Left Side - Payment Form -->
+            <div class="payment-form-section">
+                <h1>Payment Method</h1>
+                
+                <!-- Shipping Information -->
+                <div class="form-section">
+                    <h2>Dilivery Information</h2>
+                    <form id="shippingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Street Address *</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code *</label>
+                                <input type="text" id="postal" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="form-section">
+                    <h2>Select Payment Method</h2>
+                    
+                    <div class="payment-methods">
+                        <!-- Credit/Debit Card -->
+                        <div class="payment-option">
+                            <input type="radio" id="card" name="payment" value="card" checked>
+                            <label for="card">
+                                <div class="payment-label">
+                                    <span class="payment-icon">💳</span>
+                                    <span>Credit / Debit Card</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- PayPal -->
+                        <div class="payment-option">
+                            <input type="radio" id="paypal" name="payment" value="paypal">
+                            <label for="paypal">
+                                <div class="payment-label">
+                                    <span class="payment-icon">🅿️</span>
+                                    <span>PayPal</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Bank Transfer -->
+                        <div class="payment-option">
+                            <input type="radio" id="bank" name="payment" value="bank">
+                            <label for="bank">
+                                <div class="payment-label">
+                                    <span class="payment-icon">🏦</span>
+                                    <span>Bank Transfer</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Cash on Delivery -->
+                        <div class="payment-option">
+                            <input type="radio" id="cod" name="payment" value="cod">
+                            <label for="cod">
+                                <div class="payment-label">
+                                    <span class="payment-icon">💵</span>
+                                    <span>Cash on Delivery</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Details Form (Shows when card is selected) -->
+                <div class="form-section card-details" id="cardDetails">
+                    <h2>Card Details</h2>
+                    <form id="cardForm">
+                        <div class="form-group">
+                            <label>Card Number *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Cardholder Name *</label>
+                            <input type="text" id="cardName" placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date *</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV *</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PayPal Info (Shows when PayPal is selected) -->
+                <div class="form-section payment-info" id="paypalInfo" style="display: none;">
+                    <div class="info-box">
+                        <p>You will be redirected to PayPal to complete your payment securely.</p>
+                        <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_111x69.jpg" alt="PayPal" style="margin-top: 15px;">
+                    </div>
+                </div>
+
+                <!-- Bank Transfer Info (Shows when Bank is selected) -->
+                <div class="form-section payment-info" id="bankInfo" style="display: none;">
+                    <div class="info-box">
+                        <h3>Bank Transfer Details</h3>
+                        <p><strong>Bank Name:</strong> Commercial Bank of Ceylon</p>
+                        <p><strong>Account Name:</strong> Your Shop Name</p>
+                        <p><strong>Account Number:</strong> 1234567890</p>
+                        <p><strong>Branch:</strong> Colombo Main</p>
+                        <p class="note">Please use your order number as reference when making the transfer.</p>
+                    </div>
+                </div>
+
+                <!-- COD Info (Shows when COD is selected) -->
+                <div class="form-section payment-info" id="codInfo" style="display: none;">
+                    <div class="info-box">
+                        <p>Pay with cash when your order is delivered to your doorstep.</p>
+                        <p class="note">Please keep the exact amount ready for smooth delivery.</p>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="terms-section">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Right Side - Order Summary -->
+            <div class="order-summary-section">
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    
+                    <div class="summary-items" id="summaryItems">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <div class="summary-calculations">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal">Rs.0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="summaryShipping">Rs.500.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (5%):</span>
+                            <span id="summaryTax">Rs.0.00</span>
+                        </div>
+                        <hr>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="summaryTotal">Rs.0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="place-order-btn" id="placeOrderBtn">Place Order</button>
+                    <a href="cart.html" class="back-to-cart">← Back to Cart</a>
+                </div>
+
+                <!-- Security Badge -->
+                <div class="security-badge">
+                    <span class="lock-icon">🔒</span>
+                    <div>
+                        <strong>Secure Payment</strong>
+                        <p>Your payment information is protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="payment.js"></script>
+</body>
+</html>
